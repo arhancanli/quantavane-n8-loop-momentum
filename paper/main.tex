@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{conjecture}{Conjecture}
+\newcommand{\Str}{\operatorname{Str}}\newcommand{\M}{\mathcal M}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\E}{\mathbb E}\newcommand{\La}{\Lambda}
+\newcommand{\SU}{\mathrm{SU}}\newcommand{\U}{\mathrm{U}}\newcommand{\vend}{\varphi_*}
+\emergencystretch=1.5em
+\title{The one-loop vacuum energy of broken maximal supergravity\\at fixed loop momentum}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a flat vacuum of gauged maximal supergravity in four dimensions with all supersymmetry broken and without tachyons, the one-loop vacuum energy was found to be negative in all known cases, and Dall'Agata and Zwirner asked for a proof. We study the integrand of the loop at a fixed Euclidean momentum $k$, which is $\Str\log(k^2+\M^2)$. For the vacua of Cremmer, Scherk and Schwarz, with four arbitrary masses, it equals $2\log F(k)$, where $F$ is the squared overlap of two states of eight fermions in one dimension; so it is never positive, by the Cauchy--Schwarz inequality. We conjecture that the integrand is negative at every flat vacuum of this kind, and more strongly that the product of $s+m^2$ over the $128$ fermionic states minus the same product over the $128$ bosonic states is a polynomial in $s$ without negative coefficients. The weaker statement holds at all vacua for which the sign of the energy has been proved in two earlier papers. For one family of them this is shown here, and for another it follows from an inequality in the first of these papers, both times by computer-assisted proof. At some vacua of the family treated here the supertraces of $e^{-t\M^2}$ and of $(\M^2+s)^{-1}$ take both signs, so that arguments resting on a sign of these functions do not apply. The stronger statement is proved, in each case with a computer, for all vacua of Cremmer, Scherk and Schwarz, for charges on orthogonal axes and for two further families. In the remaining known cases it was only tested, in exact arithmetic at random points. A natural extension of it to arbitrary point sets is false. For general flat vacua both statements are open. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{The question and the results}
+\subsection{Three conditions}
+Some gaugings of maximal supergravity in four dimensions have classical vacua with zero cosmological constant and with all eight supersymmetries broken \cite{CSS,DI,CDIZ}. The one-loop vacuum energy there is
+\begin{equation}\label{V1}V_1=\frac1{64\pi^2}\Str\M^4\log\M^2,\qquad\Str f(\M^2)=\sum_{\text{states}}(-1)^{2J}(2J+1)f(m^2).\end{equation}
+We count $2^8$ states, $128$ bosonic and $128$ fermionic: every goldstino has the mass of its gravitino and every Goldstone boson the mass of its vector. The supertraces of $1,\M^2,\M^4$ and $\M^6$ vanish (\cite{DZ}; for $\M^6$ in general \cite[Theorem~3]{QV}), so $V_1$ is finite and has no scale. A \emph{flat vacuum} is a point with $V=0$ and $dV=0$ of a gauging that has an action. In this paper the words \emph{the vacua in question} mean flat vacua with all supersymmetry broken and without tachyons, that is, with $\M^2\ge0$. Dall'Agata and Zwirner \cite{DZ} found $V_1<0$ in all their examples and asked for a proof. With $s=k^2$ the loop integral is
+\begin{equation}\label{loop}V_1=\frac12\int\frac{d^4k}{(2\pi)^4}\,\Str\log(k^2+\M^2)=\frac1{32\pi^2}\int_0^\infty s\,\Str\log(s+\M^2)\,ds .\end{equation}
+There are three natural conditions on a spectrum, each of them for all positive values of the variable:
+\[\text{(H)}\ \ \Str e^{-t\M^2}\ge0,\qquad\text{(R)}\ \ \Str(\M^2+s)^{-1}\ge0,\qquad\text{(L)}\ \ \Str\log(s+\M^2)\le0 .\]
+(H) implies (R), (R) implies (L), and (L) implies $V_1\le0$ (Lemma~\ref{chain}). Condition (R) is due to Dall'Agata and Zwirner. In \cite[(4.12)--(4.15)]{DZ} they consider the function $\Str\M^4\log(\M^2+x^2)$, whose derivative with respect to $x^2$ is $x^4\Str(\M^2+x^2)^{-1}$, they note that it would be enough for the sign of $V_1$ if this derivative had no zero at finite $x^2$, and they report that numerical studies of all their models confirm this. Condition (H) is what was proved in \cite{QV} for all vacua in question with an invariant torus of rank at least three. By \cite[Theorem~4]{FV} (H) is not true for all vacua in question, and in Section~\ref{DZs} we give a vacuum at which (R) fails too.
+
+\begin{conjecture}\label{conj} Consider a flat vacuum of gauged maximal supergravity in four dimensions with all supersymmetry broken and without tachyons.\\
+(a) $\Str\log(k^2+\M^2)<0$ for every Euclidean momentum $k\neq0$.\\
+(b) All coefficients of the polynomial
+\begin{equation}\label{D}D(s)=\prod_{\text{fermions}}(s+m^2)-\prod_{\text{bosons}}(s+m^2)\end{equation}
+are $\ge0$, and $D\neq0$. In other words, $e_j(\text{fermionic }m^2)\ge e_j(\text{bosonic }m^2)$ for the elementary symmetric functions $e_1,\dots,e_{128}$, not all of them with equality.\end{conjecture}
+(b) implies (a), because $\log$ is monotone and the products are positive for $s>0$; (a) implies $V_1<0$. The words ``all supersymmetry broken'' are needed: if one gravitino is massless, then $D=0$, since the spectrum consists of multiplets with equal numbers of bosons and fermions of each mass. At a vacuum with rational ratios of the squared masses (b) is a finite check in integers.
+
+\subsection{Results}
+\begin{theorem}\label{line} Let $m_1,\dots,m_4$ be real, and let the masses be those of Cremmer, Scherk and Schwarz: the $2^8$ states have the masses $|\epsilon_1m_1+\dots+\epsilon_4m_4|$, where each $\epsilon_j$ runs over the list $0,0,1,-1$, and a state is fermionic if the number of $\epsilon_j\ne0$ is odd. For $A\subset\{1,2,3,4\}$ put $x_A=\sum_{j\in A}m_j$, and let $E$ and $O$ be the lists of the eight $x_A$ with $|A|$ even and with $|A|$ odd. For $k>0$ let $\Psi_E\in\La^8L^2(0,\infty)$ be the normalized exterior product of the eight functions
+\begin{equation}\label{orb}p^i\,e^{-kp/2-ixp},\qquad x\text{ in }E,\quad 0\le i<\text{multiplicity of $x$ in }E,\end{equation}
+and define $\Psi_O$ in the same way. Then
+\begin{equation}\label{F}\Str\log(k^2+\M^2)=2\log F(k),\qquad F(k)=|\langle\Psi_E,\Psi_O\rangle|^2 ,\end{equation}
+so that $V_1=\frac1{8\pi^2}\int_0^\infty k^3\log F(k)\,dk$. We have $0<F(k)\le1$, and $F(k)=1$ if and only if one of the $m_j$ is zero.\end{theorem}
+So for these vacua the integrand is twice the logarithm of a transition probability between two states of eight free fermions on a half-line. If one mass vanishes, the two states are the same, supersymmetry is left, and $V_1=0$. If two positions in the same list coincide, for example because two masses are equal, the powers of $p$ in \eqref{orb} are needed. For four equal masses $m$ the positions are $0$, $2m$ (six times), $4m$ in $E$ and $m$, $3m$ (four times each) in $O$.
+
+\begin{theorem}[computer-assisted]\label{axes} Let $q_1,\dots,q_4\ne0$ be vectors in a Euclidean space, each of them parallel to one of several mutually orthogonal axes, and let the masses be $|\sum_j\epsilon_jq_j|$ with $\epsilon$ as in Theorem~\ref{line}. Then Conjecture~\ref{conj}(b) holds for this list. In particular it holds at all Cremmer--Scherk--Schwarz vacua with four masses $m_j\ne0$.\end{theorem}
+\begin{theorem}[computer-assisted]\label{fam} Conjecture~\ref{conj}(b) holds for the family of vacua of \cite[Section~7]{QV} at $y=b=0$, for all real $\varrho$ and $\chi$.\end{theorem}
+\begin{theorem}[computer-assisted]\label{two} Conjecture~\ref{conj}(b) holds at all vacua in question with $\varphi\ne0$ on the line of moduli of \cite[Theorem~3]{FV}, that is, for the masses \eqref{mass} below with $c_1\neq c_2$, $\frac13\le c_1/c_2\le3$ and $|\varphi|\ge\vend$. The coefficients of $s^0,\dots,s^{124}$ in $D$ are positive there, and those of $s^{125},\dots,s^{128}$ are zero.\end{theorem}
+The case $\varphi=0$, with $\SU(2)\times\SU(2)$ symmetry, is Proposition~\ref{sym}. Together with the known cases of (H) this gives the following picture.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}p{6.6cm}p{4.1cm}p{4.5cm}@{}}\hline
+vacua in question&(a), each momentum&(b), each coefficient\\\hline
+Cremmer--Scherk--Schwarz, four masses&Theorem~\ref{line}; also Micchelli&Theorem~\ref{axes}\\
+torus of rank four or three, charges in a Euclidean space&follows from Micchelli's theorem, see \cite{QV}&Theorem~\ref{axes} for orthogonal axes; otherwise open, tested\\
+torus of rank four, second type of Gram matrix&from (H), \cite[Theorem~6]{QV}, computer-assisted&open, tested\\
+family of \cite[Section~7]{QV}&from (H), \cite{QV}&Theorem~\ref{fam} for $y=b=0$; otherwise open, tested\\
+two $\SU(2)$ factors, $\varphi=0$&from (H), \cite{FV}&Proposition~\ref{sym}\\
+two $\SU(2)$ factors, $|\varphi|\ge\vend$&Theorem~\ref{two}&Theorem~\ref{two}\\\hline
+\end{tabular}\end{center}
+These are all explicit vacua in question that are treated in \cite{QV} and \cite{FV}. Where the table says ``from (H)'', $V_1<0$ is known, so $\Str e^{-t\M^2}$ is not identically zero, and the inequality in (a) is strict by Lemma~\ref{chain}. If $\M^2$ is a sum of squares as in \cite[Theorem~10]{FV} and zero is not a weight there, (a) follows from (H) as well. ``Tested'' means exact arithmetic at $1000$ random rational points for each kind of vacua (in the family of \cite[Section~7]{QV} with $y=0$, $b\ne0$ only with $|c|\le1$ in the notation there); no coefficient was negative. This is evidence at points, not a proof between them. The control is a list of masses that is not known to belong to a vacuum, with $\Str\M^2=\Str\M^4=\Str\M^6=0$, without tachyon and with $V_1>0$ \cite[Section~8.3]{QV}: there $64$ coefficients are negative. So the conjecture is not a consequence of the vanishing supertraces alone.
+
+\subsection{What was known}
+\emph{The sign.} The question, the finiteness of $V_1$, the condition (R) and the numerical evidence are due to Dall'Agata and Zwirner \cite{DZ}, see also the talk \cite{Ztalk}; further vacua with the same sign, by numerical evaluation, are in Catino, Dall'Agata, Inverso and Zwirner \cite{CDIZ}, and \cite{Zrev} reports the sign for all cases studied so far. Proofs for vacua with a torus of rank at least three are in \cite{QV}, for two $\SU(2)$ factors in \cite{FV}. For charges in a Euclidean space the inequality $\Str\log(s+\M^2)\le0$ is contained in a theorem on conditionally positive definite functions of Micchelli \cite[Theorem~2.1]{Mic}, here for the function $-\log(s+r^2)$, a case that goes back to Schoenberg \cite{Sch}; what Theorem~\ref{line} adds on a line is the closed form. For M-theory on flat manifolds the sign is a theorem of Aparici, Basile, Valeixo Bento and Montero \cite{ABVM}; examples of such compactifications are in \cite{DZ2}, and one-loop potentials of Scherk--Schwarz compactifications from five dimensions in \cite{DZ5}. Vacua with $N=4$ supersymmetry left, where $V_1=0$, were described by Trott \cite{Tr}.
+
+\emph{The tools.} Cauchy's determinant, the formula for the overlap of two exterior products (L\"owdin \cite{Low}) and the use of Cauchy's determinant for overlaps of states of free fermions are classical. The order of two lists of numbers by all elementary symmetric functions, which appears in Conjecture~\ref{conj}(b), was studied by Pompe and Neff \cite{PN} and by Sra \cite{Sra}; they ask which sums $\sum f(x_i)$ are monotone in this order. We did not find these statements about mass spectra in the literature. The search was short: some general questions to a search engine, the papers that cite \cite{DZ,CDIZ} (the most recent ones by title), recent titles at DataCite, and the names of recent public code repositories. It is not complete.
+
+\subsection{What is not shown}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Conjecture~\ref{conj} for general flat vacua, (a) as well as (b). A complete list of flat vacua is not known.
+\item (b) for charges in the plane or in space at general angles, for the second type of Gram matrix, and for the family of \cite[Section~7]{QV} with $y\neq0$ or $b\neq0$.
+\item A reason for (b). The proofs of Theorems~\ref{axes} to \ref{two} and of Proposition~\ref{sym} are computations with explicit lists of masses. For Theorem~\ref{two} this is true of (a) as well.
+\item Anything beyond one loop, or about states that are not in the four-dimensional theory.
+\end{itemize}
+
+\section{The integrand at fixed momentum}
+\subsection{The chain of conditions}
+In this section $\M^2\ge0$ is any list of $128$ bosonic and $128$ fermionic squared masses with $\Str\M^2=\Str\M^4=\Str\M^6=0$. Let $H(t)=\Str e^{-t\M^2}$.
+\begin{lemma}\label{chain} For $s>0$
+\[-\Str\log(s+\M^2)=\int_0^\infty e^{-ts}H(t)\,\frac{dt}t,\quad\Str(\M^2+s)^{-1}=\int_0^\infty e^{-ts}H(t)\,dt=\frac{d}{ds}\Str\log(s+\M^2),\]
+and \eqref{loop} holds, with absolutely convergent integrals. So (H) implies (R), (R) implies (L), and (L) implies $V_1\le0$, with $V_1<0$ unless $\Str\log(s+\M^2)=0$ for all $s$. If (H) holds and $H$ is not identically zero, then $\Str\log(s+\M^2)<0$ for every $s>0$.\end{lemma}
+\begin{proof} $H$ is bounded and $H=O(t^4)$ at $0$. The two integral formulas follow from $\log x=\int_0^\infty(e^{-t}-e^{-tx})\frac{dt}t$ and $\Str1=0$. Since $\Str\log(s+\M^2)\to0$ for $s\to\infty$, (R) gives (L). $H$ is analytic for $t>0$; so if it is $\ge0$ and not identically zero, the first integral is positive for every $s>0$. The function $\Str\log(s+\M^2)$ is $O(|\log s|)$ at $0$ and $O(s^{-4})$ at infinity. By $\int_0^\infty s\,e^{-ts}ds=t^{-2}$ the right side of \eqref{loop} is $-\frac1{32\pi^2}\int t^{-3}H\,dt$, and this is $V_1$ \cite[Lemma~5]{QV}. The function $\Str\log(s+\M^2)$ is continuous, so if it is $\le0$ and somewhere negative, $V_1<0$.\end{proof}
+
+By $\Str\M^{2j}=0$ for $j\le3$ and Newton's identities the coefficients of $s^{125},\dots,s^{128}$ in $D$ vanish, and that of $s^{124}$ is $\frac14\Str\M^8$. So (b) contains $\Str\M^8\ge0$; for masses given by charges this is in \cite[(4.9)]{DZ}.
+
+\subsection{Powers of the masses}
+Condition (L) gives more than the sign of $V_1$.
+\begin{proposition}\label{pow} For $0<p<4$, $p\ne1,2,3$,
+\[\Str(\M^2)^p=\frac{p\sin\pi p}\pi\int_0^\infty s^{p-1}\,\Str\log(s+\M^2)\,ds .\]
+So if Conjecture~\ref{conj}(a) holds, $\Str(\M^2)^p$ is negative for $0<p<1$ and $2<p<3$ and positive for $1<p<2$ and $3<p<4$.\end{proposition}
+\begin{proof} For $0<p<1$ and $x>0$ we have $\int_0^\infty s^{p-1}\log(1+x/s)\,ds=\frac{\pi x^p}{p\sin\pi p}$, and $\Str\log(1+\M^2/s)=\Str\log(s+\M^2)$. Both sides are analytic in $p$ for $0<\operatorname{Re}p<4$ by the estimates in the proof of Lemma~\ref{chain}.\end{proof}
+The derivative at $p=2$ is \eqref{loop}. For four equal masses $m_j=1$ the bosons are $0$ ($70$ states), $2$ ($56$), $4$ ($2$) and the fermions $1$ ($112$), $3$ ($16$), and $\Str\M,\Str\M^3,\Str\M^5,\Str\M^7$, with $\M=\sqrt{\M^2}$, are $-40,32,-160,4832$.
+
+\subsection{Comparison with the condition of Dall'Agata and Zwirner}\label{DZs}
+At the vacua that they study, in theories with four unbroken $\U(1)$ factors and masses given by charges, (H) holds wherever there is no tachyon \cite[Section~5 and Theorem~6]{QV}. So (R) holds there, as they found numerically, and with it their argument for the sign. For the masses \eqref{mass} this is different.
+\begin{proposition}[exact arithmetic]\label{Rfails} For the masses \eqref{mass} with $c_1=16$, $c_2=9$ at the end of the tachyons, $\sinh\varphi=\frac{24}7$, $\cosh\varphi=\frac{25}7$, we have
+\[\Str(\M^2+152)^{-1}=-7.1\ldots\cdot10^{-6}<0<\Str(\M^2+\tfrac1{10})^{-1},\]
+while all coefficients of $s^0,\dots,s^{124}$ in $D$ are positive.\end{proposition}
+All squared masses are rational here, and the three statements are finite computations with rational numbers. The largest squared mass is $38432/49=784.3\ldots$; the supertrace on the left, with $s$ in place of $152$, is negative at the integers $s$ from $127$ to $219$ and at no other integer below $1000$. So at this vacuum the function of \cite[(4.12)]{DZ} is not monotone, but the integrand of \eqref{loop} has one sign. The step from (R) to (L) is one integration over $s$. Condition (L) is still sufficient for $V_1<0$, and it is not necessary, since only the integral \eqref{loop} counts.
+
+\section{Vacua with masses given by charges}
+\subsection{Charges on a line: proof of Theorem~\ref{line}}\label{lineproof}
+Let $c_A=(-1)^{|A|}$. For every even function $f$
+\begin{equation}\label{pairs}\sum_{A,B}c_Ac_B\,f(x_A-x_B)=\Str f(\M),\end{equation}
+because for each $j$ the pair ($j\in A$ or not, $j\in B$ or not) contributes $0$ twice with the sign $+$ and $\pm m_j$ with the sign $-$. Let $P_F$ and $P_B$ be the two products in \eqref{D}. We write $x_i$ for the elements of $E$ and $y_i$ for those of $O$, $i=1,\dots,8$. Then with $s=k^2$
+\begin{equation}\label{PP}P_F=\prod_{i,j}\bigl(s+(x_i-y_j)^2\bigr)^2,\qquad P_B=s^{16}\prod_{i<j}\bigl(s+(x_i-x_j)^2\bigr)^2\bigl(s+(y_i-y_j)^2\bigr)^2 .\end{equation}
+Suppose for the moment that the $x_i$ are different and that the $y_i$ are different. The functions $u_x(p)=e^{-kp/2-ixp}$ on $(0,\infty)$ have the scalar products $\langle u_y,u_x\rangle=K(x,y)=1/(k+i(x-y))$. By Cauchy's formula for $\det\bigl(1/(a_i+b_j)\bigr)$
+\[|\det K(x_i,y_j)|^2=\frac{\prod_{i<j}(x_i-x_j)^2(y_i-y_j)^2}{\prod_{i,j}(s+(x_i-y_j)^2)},\qquad\det K(x_i,x_j)=\frac{\prod_{i<j}(x_i-x_j)^2}{k^8\prod_{i<j}(s+(x_i-x_j)^2)},\]
+and the same for $y$. The scalar product of two exterior products is the determinant of the scalar products, so
+\[F=\frac{|\det K(x_i,y_j)|^2}{\det K(x_i,x_j)\,\det K(y_i,y_j)}=\frac{k^{16}\prod_{i<j}(s+(x_i-x_j)^2)(s+(y_i-y_j)^2)}{\prod_{i,j}(s+(x_i-y_j)^2)}=\Bigl(\frac{P_B}{P_F}\Bigr)^{1/2},\]
+which is \eqref{F}. If positions coincide, move them apart. The span of the functions $u_{x_i}$ does not change if they are replaced by their divided differences in $x$; these converge in $L^2(0,\infty)$ to the functions \eqref{orb} up to constant factors, and \eqref{orb} are linearly independent. So the normalized exterior products converge, up to a phase, to $\Psi_E$ and $\Psi_O$, and \eqref{F} holds in the limit, as its other side is continuous. The formula for $V_1$ is \eqref{loop} with $s=k^2$.
+
+$F\le1$ is the Cauchy--Schwarz inequality, and $F>0$ because $P_B>0$ for $s>0$. If $F(k)=1$ for one $k$, then $\Psi_E$ and $\Psi_O$ are proportional, so the two spans are equal. Functions $p^ie^{-kp/2-ixp}$ with different $(x,i)$ are linearly independent, hence $E=O$ as lists with multiplicity. Then $\prod_j(1-e^{im_j\theta})=\sum_Ac_Ae^{ix_A\theta}=0$ for all real $\theta$. A product of functions that are analytic in $\theta$ vanishes only if one factor vanishes, so some $m_j$ is zero. Conversely, if $m_j=0$, then $A\mapsto A\,\triangle\,\{j\}$ shows $E=O$. \qed
+
+\emph{Euclidean charges.} For charges $q_1,\dots,q_4\ne0$ in any Euclidean space \eqref{pairs} and \eqref{PP} hold with $x_A=\sum_{j\in A}q_j$ and squared distances. There (H) holds with $H>0$ \cite[Section~5]{QV}, so (a) follows from Lemma~\ref{chain}. We know no formula like \eqref{F} for charges that are not on a line; there the factors $s+|x-y|^2$ are not the factors of a determinant of Cauchy's form.
+
+\subsection{Coefficients: proofs of Theorems~\ref{axes} and \ref{fam}}
+Every mass in Theorems~\ref{axes} and \ref{fam} occurs for an even number of bosons and of fermions, counted separately. Hence $P_F=A_F^2$, $P_B=A_B^2$ with polynomials $A_F,A_B$ of degree $64$ in $s$, whose coefficients are $\ge0$, and
+\[D=(A_F-A_B)(A_F+A_B).\]
+It is enough that $A_F-A_B$ has no negative coefficient. A small example shows the structure. For only two charges, a multiplet of $16$ states, with $a=|q_1|^2$, $b=|q_2|^2$, $c=q_1\cdot q_2$,
+\begin{equation}\label{twoq}A_F-A_B=(s+a)^2(s+b)^2-s^2\bigl((s+a+b)^2-4c^2\bigr)=(2ab+4c^2)s^2+2ab(a+b)s+a^2b^2 .\end{equation}
+
+\emph{Theorem~\ref{axes}.} The list of masses does not change if two charges on the same axis are exchanged or if the sign of one charge is changed. So we can assume that the charges on each axis are numbers $q_1\ge q_2\ge\dots\ge0$. Every squared mass is a sum of squares, one for each axis, of linear forms in these numbers with coefficients $0,\pm1$. The program cuts the cone of all such $(q_1,\dots,q_4)$ into simplicial cones with integer generators $r_1,\dots,r_4$ until no form changes its sign on a cone; each cut divides a cone by the hyperplane on which a form vanishes, through one additional ray, so the cones cover everything. On such a cone $q=\sum t_ir_i$ with $t_i\ge0$, and every form is, up to its sign, a combination of the $t_i$ with coefficients $\ge0$. Thus every factor $s+m^2$ is a polynomial in $s,t_1,\dots,t_4$ with integer coefficients $\ge0$, and $A_F$ and $A_B$ have at most $6\,133\,985$ monomials $s^{64-h}t^e$, $|e|=2h$. The program finds that no monomial of $A_F-A_B$ has a negative coefficient. The cases are the partitions $4$ (all charges on a line; $17$ cones and $99\,120\,410$ positive coefficients in both programs described below), $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$ of the charges into axes. $D\ne0$, because $\Str\M^8=384\,\E\prod_j(\xi\cdot q_j)^2>0$ for a standard Gaussian vector $\xi$ \cite[Section~8.1]{QV}. At vacua with such masses the axes are at most three: with a torus of rank four any three charges lie in a plane, and with charges in space two of the four charges are equal up to the sign \cite[Theorems~1 and~12]{QV}. \qed
+
+\emph{Theorem~\ref{fam}.} In the unit of \cite[Section~7]{QV} the squared masses are $\kappa+4(g_1\cosh\varrho-g_0\cos\chi\sinh\varrho)^2$ with $\kappa\in\{0,3,8\}$, and the numbers of states with given $\kappa$, $g_0$, $g_1$ are the coefficients of a Laurent polynomial \cite[(27)]{QV}. After multiplication with a common factor $k^2$ (here $k>0$ is a scale and not the momentum) and with $u=k\cosh\varrho$, $v=k\cos\chi\sinh\varrho$ they are $\kappa k^2+(2g_1u-2g_0v)^2$. Here $u\ge k\ge0$ and $|v|\le u$, and $v\to-v$ does not change the list. The region $0\le v\le u$, $0\le k\le u$ is cut into simplicial cones in $\R^3$ as before, now with the forms $2g_1u-2g_0v$ and $k$. The program finds no negative coefficient of $A_F-A_B$ in $s$ and the three coordinates of a cone. $D\ne0$, because (H) holds and $H$ is not zero \cite[Theorem~10]{QV}. \qed
+
+\emph{The arithmetic.} Two programs were written separately. One uses integers only: it computes $A_F$ and $A_B$ modulo several primes, whose product is larger than $2^{B+33}$ if all coefficients are below $2^B$, and reads the sign of each coefficient of the difference from its last digit in the mixed radix system of these primes. The other computes $A_F$ and $A_B$ in double precision. Only sums and products of numbers $\ge0$ occur, with at most $704$ roundings on every path, so every coefficient has a relative error below $10^{-13}$, and the sign of $A_F-A_B$ is certain where it is larger than $10^{-11}(A_F+A_B)$ in absolute value ($10^{-12}$ for charges on a line). No such coefficient is negative. The others are zero, which is checked in integers: on a line by divisibility by $(q_1q_2q_3q_4)^2$ and, for $16$ coefficients, directly; in the other cases by residues modulo $11$ numbers with a least common multiple above $2^{670}$, while the coefficients are smaller.
+
+For charges at other angles and for the family with $b\neq0$, monomials with negative coefficients appear in the coordinates that we tried, already in the coefficient of $s^{124}$, which is $\frac14\Str\M^8$. This does not contradict (b), but the method stops there.
+
+\section{Vacua with two $\SU(2)$ factors}
+\subsection{The symmetric vacua}
+At the vacua of \cite[Theorem~1]{FV} $\M^2=c_1C_2(K)+c_2C_2(K')$ on $\La(\C^8)$, with $\C^8=(\mathbf2,\mathbf1)^2\oplus(\mathbf1,\mathbf2)^2$ under two groups $\SU(2)$ with the Casimir operators $C_2(K)$, $C_2(K')$, and $\frac13\le c_1/c_2\le3$.
+\begin{proposition}[exact arithmetic]\label{sym} For these masses and all $c_1,c_2>0$ all coefficients of $D$ as a polynomial in $s,c_1,c_2$ are $\ge0$. $6393$ of them are positive, and $D$ is divisible by $c_1^2c_2^2$.\end{proposition}
+\begin{proof} In $\La(\C^8)$, for one factor, the spins $0,\frac12,1$ of $K$ occur with $5$, $8$, $3$ states, those with spin $\frac12$ with the sign $-$. So with $c_1=4x$, $c_2=4y$ the bosons have the squared masses $0$ ($25$ states), $8x$, $8y$ ($15$ each), $3x+3y$ ($64$), $8x+8y$ ($9$), and the fermions $3x$, $3y$ ($40$ each), $3x+8y$, $8x+3y$ ($24$ each). A program multiplies out in integers.\end{proof}
+
+\subsection{The line of moduli}
+On the line of moduli of \cite[Theorem~3]{FV}, with charges $T_1,T_2$ under the unbroken $\U(1)^2$,
+\begin{equation}\label{mass}\M^2=c_1C_2(K)+c_2C_2(K')+\sinh^2\!\varphi\,(c_1T_1^2+c_2T_2^2)+2\sqrt{c_1c_2}\,\sinh\varphi\cosh\varphi\,T_1T_2 .\end{equation}
+There are no tachyons at $\varphi\ne0$ if and only if $c_1\neq c_2$ and $|\varphi|\ge\vend$, where $e^{-\vend}=d:=|\sqrt{c_1}-\sqrt{c_2}|/(\sqrt{c_1}+\sqrt{c_2})$. Let $c_1>c_2$ and $\varphi>0$; the other cases follow by symmetry. With $y=e^{-2\varphi}/d^2$ the vacua in question are $0<d\le2-\sqrt3$, $0<y\le1$, and $y=1$ is the end of the tachyons. After multiplication by a positive number that is the same for all states, $\M^2$ becomes the expression \cite[(18)]{FV}, here multiplied out,
+\begin{equation}\label{N}\begin{gathered}N=m^2+2mn\,d+n^2d^2+2y\,(Pd^2+2Qd^3+Pd^4)+y^2(n^2d^4+2mn\,d^5+m^2d^6),\\ m=T_1+T_2,\qquad n=T_1-T_2,\\ P=2C_2(K)+2C_2(K')-T_1^2-T_2^2,\quad Q=2C_2(K)-2C_2(K')-T_1^2+T_2^2 .\end{gathered}\end{equation}
+\begin{proof}[Proof of Theorem~\ref{two}] We show that the coefficient $D_j$ of $s^j$ in $D=\prod_F(s+N)-\prod_B(s+N)$ is positive for $j\le124$, $0<d\le0.268$ and $0<y\le1$; note that $2-\sqrt3=0.26794\ldots$
+
+\emph{Boxes.} On a box in the $(d,y)$ plane with centre $(d_c,y_c)$ and half-widths $r_d,r_y$ put $d=d_c+r_du$, $y=y_c+r_yv$ with $|u|,|v|\le1$. Each factor $s+N$ is a polynomial in $s,u,v$. Both products are multiplied out up to a fixed total order in $(u,v)$, together with a bound for the sum of the absolute values of all coefficients of higher order. The bound for $D_j$ from below is the constant term minus the absolute values of the other coefficients (terms with even powers of $u$ and of $v$ count only if they are negative), minus the bound for the higher orders; if this is not positive, the box is cut into cells on which the polynomial is expanded again, and then into smaller boxes.
+
+\emph{Part 1:} $\frac1{64}\le d\le0.268$, order $16$, as described.
+
+\emph{Part 2:} $0\le d\le\frac1{64}$, order $28$. For small $d$ the difference $D$ is a small remainder of two large products, and this has to be made explicit. Call the $48+48$ states with $m=0$ light and the others heavy. Light states have $N=d^2\nu$ with a polynomial $\nu(d,y)\ge0$. Write $F_l,B_l$ for the products of $s+d^2\nu$ over the light fermions and bosons and $F_h,B_h$ for the products of $s+N$ over the $80+80$ heavy ones. Give $T_1-T_2$ the weight $1$ and $C_2(K)$, $C_2(K')$ the weight $2$. The supertrace over the states with a fixed value of $T_1+T_2$ of every polynomial in them of weight less than $4$ is zero \cite[proof of Proposition~8(b)]{FV}. For the light states this gives $\Str_l1=\Str_l\nu=0$ for all $d,y$, so
+\[F_l-B_l=\sum_{i=0}^{46}\delta_i(d,y)\,d^{96-2i}s^i .\]
+For the heavy states the coefficient of $d^i$ in $\log(s+N)$ has weight at most $i$, so $\Str_h\log(s+N)=O(d^4)$ and $F_h-B_h=d^4E$ with a polynomial $E(s,d,y)$. Therefore
+\[D=(F_l-B_l)F_h+B_l\,d^4E .\]
+With $B_l=\sum\beta_i\,d^{96-2i}s^i$ the quotients $D_j/d^{96-2j}$ for $j\le46$ and $D_j/d^4$ for $46\le j\le124$ are polynomials in $(d,y)$, and the program shows that they are positive on boxes that cover $[0,\frac1{64}]\times[0,1]$, the edge $d=0$ included.
+
+\emph{Arithmetic.} Two programs were written separately. One of them carries a radius with every number: each number is a midpoint and a radius in double precision, and the radius takes up the errors of the input, of all products and sums, and of the rounding, for which $|\mathrm{fl}(x)-x|\le2^{-53}|x|$ is used. It needs $3290$ boxes in part 1 and $14$ in part 2. In part 1 the smallest lower bound for $D_j$, divided by the coefficient of $s^j$ in the fermionic product at the centre of the box, is $2.8\cdot10^{-11}$, at $j=124$ near $d=\frac1{64}$; it is small because $D_{124}=\frac14\Str N^4$ is of order $d^4$. The other program has the same structure with the cut at $d=0.015$, another bound for the higher orders, and margins for rounding that are derived in advance; it needs $3410$ and $10$ boxes. As controls, a wrong mass for $16$ light states and values of $y$ above $1$, where there are tachyons, must not close, and they do not.
+
+Since $D_j>0$ for $j\le124$, (b) holds. The other four coefficients vanish by $\Str1=\Str N=\Str N^2=\Str N^3=0$.\end{proof}
+For these vacua $V_1<0$ was proved in \cite[Theorem~4]{FV} by a direct estimate of the energy. Theorem~\ref{two} gives the same sign for the integrand at each momentum.
+
+\section{A generalization that is false}
+In the form \eqref{PP}, with squared distances, the statements make sense for any points $x_1,\dots,x_n$ and $y_1,\dots,y_n$ of a Euclidean space. The inequality of values is true in this generality:
+\begin{equation}\label{points}\prod_{i,j=1}^n\bigl(s+|x_i-y_j|^2\bigr)\ \ge\ s^n\prod_{i<j}\bigl(s+|x_i-x_j|^2\bigr)\bigl(s+|y_i-y_j|^2\bigr)\qquad(s>0),\end{equation}
+since $-\log(s+|x|^2)$ is conditionally positive definite \cite{Sch,Mic}; for points on a line it is the Cauchy--Schwarz inequality as in Section~\ref{lineproof}. The inequality of the coefficients is not. For $n=3$ and the points $x=(-4,0,2)$, $y=(-2,-2,3)$ on a line the left side minus the right side of \eqref{points} is
+\begin{align*}&s^8-14\,s^7+6289\,s^6+318144\,s^5+4667744\,s^4\\&\quad+24168448\,s^3+55220480\,s^2+65216512\,s+28901376 .\end{align*}
+The coefficient $-14$ can be found by hand: the numbers $|x_i-y_j|^2$ have the sum $107$ and the sum of squares $3059$, so $e_2=\frac12(107^2-3059)=4195$, and the six distances on the right side give $\frac12(106^2-2818)=4209$. So Conjecture~\ref{conj}(b) cannot be proved from the positivity behind \eqref{points} alone, and a proof has to use more about the sixteen points $x_A$. One property that the example does not have is that the moments of order $0$ to $3$ of the points, with the signs $c_A$, vanish; we do not know if this property is enough.
+
+\section{Programs}
+The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-n8-loop-momentum}.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{family\_balls.cpp}, \texttt{family\_margins.cpp}: the two programs for Theorem~\ref{two}. The proof depends on one of them.
+\item \texttt{cones.cpp}: Theorems~\ref{axes} and \ref{fam} with integers only. The folder \texttt{second} has the programs in double precision for the same two theorems, with zeros checked in integers. The proofs depend on one of the two.
+\item \texttt{exact\_checks.py}: Propositions~\ref{Rfails} and \ref{sym}, the example of Section~5, and a test of \eqref{F} in exact arithmetic for six lists of masses, among them four equal masses, two pairs of equal masses and one mass zero.
+\item \texttt{exact\_points.py}: the random points of the table in Section~1.2 and the control. No proof depends on it.
+\end{itemize}
+
+\section*{Use of artificial intelligence, and status}
+Artificial intelligence was used for assistance in this work: in the proofs, the programs, the search in the literature, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{ABVM} M.~Aparici, I.~Basile, B.~Valeixo Bento, M.~Montero, Scale-separated AdS vacua on Riemann-flat manifolds, arXiv:2610.27058.
+\bibitem{QV} A.~Canli, The sign of the one-loop vacuum energy in gauged maximal supergravity, and a family of flat vacua, version 3.1.2 (2026), \url{https://github.com/arhancanli/quantavane-n8-vacuum-energy}.
+\bibitem{FV} A.~Canli, Flat vacua of maximal supergravity with two $SO(3,1)$ factors: moduli, tachyons and the one-loop vacuum energy, version 1.0 (2026), \url{https://github.com/arhancanli/quantavane-n8-flat-vacua}.
+\bibitem{CDIZ} F.~Catino, G.~Dall'Agata, G.~Inverso, F.~Zwirner, On the moduli space of spontaneously broken $N=8$ supergravity, JHEP 09 (2013) 040, arXiv:1307.4389.
+\bibitem{CSS} E.~Cremmer, J.~Scherk, J.~H.~Schwarz, Spontaneously broken $N=8$ supergravity, Phys.\ Lett.\ B 84 (1979) 83--86.
+\bibitem{DI} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B 859 (2012) 70--95, arXiv:1112.3345.
+\bibitem{DZ} G.~Dall'Agata, F.~Zwirner, Quantum corrections to broken $N=8$ supergravity, JHEP 09 (2012) 078, arXiv:1205.4711.
+\bibitem{DZ5} G.~Dall'Agata, F.~Zwirner, One-loop effective potential in Scherk--Schwarz compactifications of pure $d=5$ supergravities, arXiv:2401.02480.
+\bibitem{DZ2} G.~Dall'Agata, F.~Zwirner, Supersymmetry-breaking compactifications on Riemann-flat manifolds, JHEP 12 (2025) 131, arXiv:2507.02339.
+\bibitem{Low} P.-O.~L\"owdin, Quantum theory of many-particle systems. I, Phys.\ Rev.\ 97 (1955) 1474--1489.
+\bibitem{Mic} C.~A.~Micchelli, Interpolation of scattered data: distance matrices and conditionally positive definite functions, Constr.\ Approx.\ 2 (1986) 11--22.
+\bibitem{PN} W.~Pompe, P.~Neff, On the generalized sum of squared logarithms inequality, arXiv:1410.2706.
+\bibitem{Sch} I.~J.~Schoenberg, Metric spaces and completely monotone functions, Ann.\ of Math.\ 39 (1938) 811--841.
+\bibitem{Sra} S.~Sra, Logarithmic inequalities under an elementary symmetric polynomial dominance order, arXiv:1509.05902.
+\bibitem{Tr} T.~Trott, Supersymmetry, supergravity and the consistency of on-shell massive superamplitudes, arXiv:2608.04080.
+\bibitem{Ztalk} F.~Zwirner, Quantum corrections to broken $N=8$ supergravity, arXiv:1302.2050.
+\bibitem{Zrev} F.~Zwirner, No-scale supergravity, arXiv:2504.06190.
+\end{thebibliography}
+\end{document}

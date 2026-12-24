@@ -1,0 +1,62 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: ./run_and_check.sh python3 exact_checks.py
+      - run: ./run_and_check.sh python3 exact_points.py 1000
+      - run: g++ -O3 -std=c++17 -ffp-contract=off -o balls family_balls.cpp && g++ -O3 -std=c++17 -ffp-contract=off -o margins family_margins.cpp
+      - run: ./run_and_check.sh ./balls 0
+      - run: ./run_and_check.sh ./balls 1
+      - run: ./run_and_check.sh ./balls 2
+      - run: ./run_and_check.sh ./margins 1 0.015 0.268 1500
+      - run: ./run_and_check.sh ./margins 2 0 0.015 1500
+      - run: ./run_and_check.sh ./margins 1 0.2 0.22 1500 1
+  cones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        arguments: ['4', '3+1', '2+2', '2+1+1', '1+1+1+1', 'family', '4 control', 'family control']
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 -o cones cones.cpp && ./run_and_check.sh ./cones ${{ matrix.arguments }}
+  second:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/second
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: for f in line axes axes_space family_b0; do g++ -O3 -std=c++17 -ffp-contract=off -o $f $f.cpp; done
+      - run: ../run_and_check.sh ./line && ./line > line.log && ../run_and_check.sh python3 line_zeros.py
+      - run: ../run_and_check.sh ./axes
+      - run: ../run_and_check.sh ./axes_space
+      - run: ../run_and_check.sh ./family_b0 < family_b0.in
